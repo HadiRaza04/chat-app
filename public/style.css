@@ -1,0 +1,103 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main Card */
+.chat-container {
+  background: #ffffff;
+  width: 420px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.chat-container h1 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.controls input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  text-transform: capitalize;
+}
+p {
+    text-transform: capitalize;
+}
+
+.controls input:focus {
+  border-color: #667eea;
+}
+
+.controls button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #667eea;
+  color: white;
+  transition: 0.3s;
+}
+
+.controls button:hover {
+  background: #5563d9;
+}
+
+.controls .danger {
+  background: #e74c3c;
+}
+
+.controls .danger:hover {
+  background: #c0392b;
+}
+
+/* Chat Box */
+.chat-box {
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Message Bubble */
+.chat-box li {
+  background: #f1f1f1;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #333;
+  width: fit-content;
+  max-width: 80%;
+}
+
+/* Optional: sent messages style */
+.chat-box li.sent {
+  background: #667eea;
+  color: white;
+  margin-left: auto;
+}
+p {
+    color: #667eea;
+}

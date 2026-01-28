@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>iChat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <h1>💬 iChat</h1>
+
+        <div class="controls">
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Type a message..."
+            capitalize="true"
+        />
+        <button id="sendButton">Send ➤</button>
+        <button id="deleteButton" class="danger">Clear 🗑️</button>
+        </div>
+
+        <p id="msg" class="chat-box"></p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const messageInput = document.getElementById('messageInput')
+        const msg = document.getElementById('msg')
+
+        socket.on("message", (message) => {
+            const p = document.createElement("p");
+            p.innerText = message;
+            msg.appendChild(p);
+
+            // Save to localStorage
+            const history = JSON.parse(localStorage.getItem('chatHistory')) || [];
+            history.push(message);
+            localStorage.setItem('chatHistory', JSON.stringify(history));
+        });
+
+        document.getElementById('sendButton').addEventListener('click', () => {
+            socket.emit('message', messageInput.value);
+            messageInput.value = '';
+            const history = JSON.parse(localStorage.getItem('chatHistory')) || [];
+            history.push(message);
+            localStorage.setItem('chatHistory', JSON.stringify(history));
+        });
+        messageInput.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter') {
+                socket.emit('message', messageInput.value);
+                messageInput.value = '';
+            }
+        })
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Delete') {
+                let isDel = confirm("Are you sure you want to clear the chat?");
+                if(isDel) {
+                    msg.innerHTML = '';
+                    localStorage.removeItem('chatHistory');
+                }
+            }
+        })
+        document.getElementById('deleteButton').addEventListener('click', () => {
+            let isDel = confirm("Are you sure you want to clear the chat?");
+            if(isDel) {
+                msg.innerHTML = '';
+                localStorage.removeItem('chatHistory');
+            }
+        });
+
+        const savedMessages = JSON.parse(localStorage.getItem('chatHistory')) || [];
+        savedMessages.forEach(message => {
+            const p = document.createElement("p");
+            p.innerText = message;
+            msg.appendChild(p);
+        });
+    </script>
+</body>
+</html>
